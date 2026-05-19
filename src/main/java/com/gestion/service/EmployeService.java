@@ -26,5 +26,21 @@ public class EmployeService {
         employe.setId(counter.getAndIncrement());
         employes.add(employe);
     }
+    public Employe findById(Long id){
+        for (Employe e : employes) {
+            if (e.getId().equals(id)) {
+                return e;
+            }
+        }
+        return null;
+    }
+    public boolean deleteById(Long id) {
+        Employe employe = findById(id);
+        if (employe != null) {
+            employes.remove(employe);
+            return true;
+        }
+        return false;
+    }
 
 }

@@ -66,6 +66,7 @@
             border: 1px solid #ddd;
             padding: 10px;
             text-align: left;
+            vertical-align: middle;
         }
         th {
             background-color: #4CAF50;
@@ -81,13 +82,42 @@
             background-color: #ffe0e0;
             border-radius: 4px;
         }
+        .success {
+            color: green;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #e0ffe0;
+            border-radius: 4px;
+        }
         .info {
             background-color: #e0f7e0;
             padding: 10px;
             border-radius: 4px;
             margin-bottom: 20px;
         }
+        .btn-delete {
+            background-color: #f44336;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 12px;
+        }
+        .btn-delete:hover {
+            background-color: #d32f2f;
+        }
+        .action-cell {
+            text-align: center;
+            width: 80px;
+        }
     </style>
+    <script>
+        function confirmDelete(id, nom, prenom) {
+            return confirm("Êtes-vous sûr de vouloir supprimer " + nom + " " + prenom + " ?");
+        }
+    </script>
 </head>
 <body>
     <div class="container">
@@ -99,15 +129,21 @@
 
         <%
             String error = (String) request.getAttribute("error");
+            String message = (String) request.getAttribute("message");
+
             if (error != null && !error.isEmpty()) {
         %>
             <div class="error">⚠️ <%= error %></div>
         <%
             }
+            if (message != null && !message.isEmpty()) {
+        %>
+            <div class="success">✅ <%= message %></div>
+        <%
+            }
         %>
 
         <h2>➕ Ajouter un employé</h2>
-        <!-- URL FIXE : /jee/employes ou /employes selon votre contexte -->
         <form action="employes" method="post">
             <div class="form-group">
                 <label>Nom :</label>
@@ -157,6 +193,7 @@
                         <th>Email</th>
                         <th>Service</th>
                         <th>Salaire (€)</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -170,6 +207,13 @@
                             <td><%= emp.getEmail() != null ? emp.getEmail() : "" %></td>
                             <td><%= emp.getService() != null ? emp.getService() : "" %></td>
                             <td><%= emp.getSalaire() != null ? emp.getSalaire() : "" %></td>
+                            <td class="action-cell">
+                                <a href="employes?action=delete&id=<%= emp.getId() %>"
+                                   onclick="return confirmDelete(<%= emp.getId() %>, '<%= emp.getNom() %>', '<%= emp.getPrenom() %>')"
+                                   class="btn-delete">
+                                   🗑️ Supprimer
+                                </a>
+                            </td>
                         </tr>
                     <%
                         }

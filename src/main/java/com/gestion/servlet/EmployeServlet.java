@@ -19,6 +19,25 @@ public class EmployeServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String action = request.getParameter("action");
+
+        if ("delete".equals(action)) {
+            // Supprimer un employé
+            String idParam = request.getParameter("id");
+            if (idParam != null && !idParam.isEmpty()) {
+                try {
+                    Long id = Long.parseLong(idParam);
+                    boolean deleted = employeService.deleteById(id);
+                    if (deleted) {
+                        request.setAttribute("message", "Employé supprimé avec succès !");
+                    } else {
+                        request.setAttribute("error", "Employé non trouvé !");
+                    }
+                } catch (NumberFormatException e) {
+                    request.setAttribute("error", "ID invalide !");
+                }
+            }
+        }
 
         // Récupérer tous les employés
         List<Employe> employes = employeService.findAll();
